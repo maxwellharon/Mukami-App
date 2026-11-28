@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#140a10">
+<title>Dr Mukami Gathariki · Sculpt Studio</title>
+<link rel="icon" href="brand/icon512.png">
+<link rel="stylesheet" href="style.css">
+<script>
+(function(){
+  var errs=[];
+  function show(m){try{errs.push(m);var b=document.getElementById('errbar');if(!b){b=document.createElement('div');b.id='errbar';b.onclick=function(){b.style.display='none'};(document.body||document.documentElement).appendChild(b);}b.style.display='block';b.textContent='Something went wrong (tap to hide). Please screenshot:\n'+errs.slice(-4).join('\n')+'\n'+navigator.userAgent;}catch(e){}}
+  window.onerror=function(msg,src,line,col){show(msg+' @'+String(src).split('/').pop()+':'+line+':'+col);};
+  window.addEventListener('unhandledrejection',function(e){var r=e.reason;show('Promise: '+(r&&r.message||r));});
+  if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(typeof r==='number'?r:(r&&r[0])||0,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this;};}
+  setTimeout(function(){var s=document.getElementById('splash');if(s){s.classList.add('out');setTimeout(function(){s.parentNode&&s.parentNode.removeChild(s)},900);}},5000);
+})();
+</script>
+</head>
+<body>
+
+<div id="splash">
+  <div class="sp-lotus"><img src="brand/lotus.png" alt=""></div>
+  <img class="sp-word" src="brand/wordmark.png" alt="Dr Mukami Gathariki Plastic Surgeon">
+  <div class="sp-sub">SCULPT STUDIO</div>
+  <div class="sp-line"><i></i></div>
+</div>
+
+<div id="gate" class="hidden">
+  <div class="gate-in">
+    <img class="gate-logo" src="brand/lotus.png" alt="">
+    <span class="kicker">Before you begin</span>
+    <h2>Your privacy comes first</h2>
+    <ul class="gate-list">
+      <li><b>Your photos stay on this phone.</b> Nothing is uploaded unless you choose AI Enhance.</li>
+      <li><b>You decide what to share.</b> Your quote or questions only go to the clinic when you tap WhatsApp.</li>
+      <li><b>Previews are illustrative.</b> They are computer simulations, not a promise of results. Dr Mukami Gathariki confirms what is right for you at consultation.</li>
+    </ul>
+    <label class="gate-chk"><input type="checkbox" id="gateAge"><span>I am 18 or older and I understand the above.</span></label>
+    <button class="btn primary full" id="gateOk" disabled>Continue</button>
+    <p class="muted small center">You can delete everything at any time in Settings.</p>
+  </div>
+</div>
+
+<div id="onboard" class="hidden">
+  <div class="ob-track" id="obTrack">
+    <div class="ob-slide"><div class="ob-art" style="background-image:url(v360/w_0_a.jpg);background-position:center 30%"></div><div class="ob-copy"><span class="kicker">01 · Photoreal 360°</span><h2>See every angle</h2><p>Turn a lifelike model all the way round, choose the areas you want treated and watch the result appear week by week.</p></div></div>
+    <div class="ob-slide"><div class="ob-art" style="background-image:url(img/face_f_after.jpg);background-position:center 30%"></div><div class="ob-copy"><span class="kicker">02 · Precision Botox</span><h2>Every point, every unit</h2><p>Choose from 40 injection points across 11 areas, from forehead lines to jaw slimming. Set the dose and see the result day by day.</p></div></div>
+    <div class="ob-slide"><div class="ob-art" style="background-image:url(brand/mg.jpg);background-position:center 20%"></div><div class="ob-copy"><span class="kicker">03 · Your plan</span><h2>Your photo. Your quote.</h2><p>Preview results on your own photo, get an instant quote in KES and book a consultation with Dr Mukami Gathariki.</p></div></div>
+  </div>
+  <div class="ob-foot"><div class="ob-dots" id="obDots"><i class="on"></i><i></i><i></i></div><button class="btn primary" id="obNext">Next</button></div>
+  <button class="ob-skip" id="obSkip">Skip</button>
+</div>
+
+<header id="topbar">
+  <button id="backBtn" class="icon-btn" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="brand" data-go="home"><img src="brand/lotus.png" alt=""><div><b id="pageTitle">Sculpt Studio</b><small>Dr Mukami Gathariki</small></div></div>
+  <button id="settingsBtn" class="icon-btn" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+</header>
+
+<main id="screens">
+
+<!-- ============ HOME ============ -->
+<section id="home" class="screen active">
+  <div class="hero">
+    <div class="hero-real" id="heroReal"><canvas id="heroCv"></canvas><div class="pr-scan" id="heroScan"><i></i></div><span class="hero-tag" id="heroTag">Before</span></div>
+    <div id="homeHost" class="gl-host hidden"></div>
+    <div class="hero-fade"></div>
+    <div class="hero-copy">
+      <img class="hero-word" src="brand/wordmark.png" alt="Dr Mukami Gathariki Plastic Surgeon">
+      <h1>See your result<br><em>before you decide.</em></h1>
+      <p>A private, interactive consultation preview for Liposuction and Botox.</p>
+    </div>
+    <div class="hero-hint" id="heroHint">Photoreal simulation · tap to try</div>
+  </div>
+  <div class="home-ctas">
+    <button class="cta" data-go="body"><span class="cta-k">Body</span><b>Liposuction</b><small>360° photoreal preview</small><i class="arr">&#8594;</i></button>
+    <button class="cta" data-go="face"><span class="cta-k">Face</span><b>Botox</b><small>40 injection points</small><i class="arr">&#8594;</i></button>
+  </div>
+  <div class="section-t">Explore</div>
+  <div class="tiles">
+    <button class="tile img" id="homePhoto"><div class="ti-bg" style="background-image:url(img/face_m_before.jpg);background-position:center 35%"></div><div class="ti-c"><b>Try it on your photo</b><small>Face or body, private on this phone</small></div></button>
+    <button class="tile" data-go="plan" data-plan="quote"><span class="ti-ico">KES</span><b>Instant quote</b><small>From Dr Mukami Gathariki's price list</small></button>
+        <button class="tile" data-go="doctor"><span class="ti-ico">&#9825;</span><b>Help &amp; FAQ</b><small>Book, contact &amp; aftercare</small></button>
+    <button class="tile" data-go="plan" data-plan="saved"><span class="ti-ico">&#9734;</span><b>My plan</b><small id="homePlanCount">Saved previews</small></button>
+    <button class="tile" data-go="care" data-care="cCheck"><span class="ti-ico">&#10003;</span><b>Am I a candidate?</b><small>1-minute self-check</small></button>
+    <button class="tile" data-go="care" data-care="cRecov"><span class="ti-ico">&#9719;</span><b>Recovery guide</b><small id="homeRecov">Your day-by-day plan</small></button>
+    <button class="tile" data-go="care" data-care="cQs"><span class="ti-ico">?</span><b>Questions for Dr Mukami Gathariki</b><small id="homeQs">Build your consultation checklist</small></button>
+  </div>
+  <div class="home-clinic hidden" id="homeClinic"><span class="dot-live"></span><span>Consultation mode</span><button class="btn small primary" id="newPatient">New patient</button></div>
+    <p class="fine">Simulations are illustrative, computer-generated previews and not a guarantee of results. Suitability, plan and fees are confirmed in consultation.</p>
+</section>
+
+<!-- ============ BODY / LIPO ============ -->
+<section id="body" class="screen">
+  <div class="tabs" data-group="body">
+    <button class="tab active" data-tab="b360">360&deg;</button>
+    <button class="tab" data-tab="bLive">Areas</button>
+    <button class="tab" data-tab="bPhoto">My photo</button>
+    <button class="tab" data-tab="bHow">How</button>
+    <button class="tab" data-tab="bReal">Results</button>
+  </div>
+
+  <div class="pane active" id="b360">
+    <div class="v3-stage" id="v3Stage">
+      <canvas id="v3c"></canvas>
+      <div class="v3-load" id="v3Load"><span></span>Loading photoreal model…</div>
+      <div class="split" id="v3Split"><i>&#8596;</i></div>
+      <div class="hud tr"><div class="seg sm" id="v3Sex"><button data-v="f" class="on">Woman</button><button data-v="m">Man</button></div></div>
+      <div class="phase top" id="v3Phase">BEFORE</div>
+      <div class="v3-dial" id="v3Dial"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="v3-hint" id="v3Hint"><svg viewBox="0 0 24 24"><path d="M7 12h10M7 12l3-3M7 12l3 3M17 12l-3-3M17 12l-3 3"/></svg>Drag to turn</div>
+      <div class="pr-act"><button class="pill" id="v3Prev" aria-label="Turn left">&#8634;</button><button class="pill solid" id="v3Go">&#10022; Show result</button><button class="pill" id="v3Next" aria-label="Turn right">&#8635;</button></div>
+      <span class="badge">AI photoreal simulation · illustrative</span>
+    </div>
+    <div class="panel">
+      <div class="slider-row"><label>Before <b id="v3BaL">0%</b> After</label><input type="range" id="v3Ba" min="0" max="100" value="0"></div>
+      <div class="lbl-sm">Recovery timeline</div>
+      <div class="timeline" id="v3Recov">
+        <button data-v="0" class="on">Before</button><button data-v="1">Day 1</button><button data-v="2">Week 1</button><button data-v="3">Month 1</button><button data-v="4">Month 3</button><button data-v="5">Month 6</button>
+      </div>
+      <div class="recov-note" id="v3Note">Drag the model to see every angle. Tap Show result to see a full-body liposuction result.</div>
+      <div class="insight">Areas treated in this preview: <b>abdomen, waist and love handles, lower back, hips, thighs and upper arms</b>. Choose specific areas in the <b>Areas</b> tab.</div>
+      <div class="btn-row"><button class="btn outline" id="v3Cmp">Compare split</button><button class="btn outline" id="v3Quote">Get my quote &#8594;</button></div>
+      <div class="btn-row"><button class="btn ghost small" id="v3Share">Share before &amp; after</button><button class="btn ghost small" id="v3Save">&#9734; Save to plan</button><button class="btn ghost small" data-go="care" data-care="cCheck">Am I a candidate?</button></div>
+    </div>
+  </div>
+
+  <div class="pane" id="bLive">
+    <div class="pr-stage" id="prStage">
+      <canvas id="prCanvas"></canvas>
+      <div class="pr-scan" id="prScan"><i></i></div>
+      <div class="pmarks" id="prMarks"></div>
+      <div class="split" id="prSplit"><i>&#8596;</i></div>
+      <div class="hud tl">
+        <div class="stat"><small>Fat removed</small><b id="prFat">0.0 L</b></div>
+        <div class="stat"><small>Waist</small><b id="prWaist">&minus;0 cm</b></div>
+      </div>
+      <div class="hud tr"><div class="seg sm" id="prSex"><button data-v="f" class="on">Woman</button><button data-v="m">Man</button></div></div>
+      <div class="phase top" id="prPhase">BEFORE</div>
+      <div class="pr-act"><button class="pill solid" id="prGo2">&#10022; Sculpt</button><button class="pill" id="prCmp2">Compare</button></div>
+      <span class="badge" id="prBadge">Photoreal simulation · illustrative</span>
+    </div>
+    <div class="panel">
+      <div class="hint-line"><span class="dot-live"></span>Tap the points on the body to choose areas, then Sculpt</div>
+      <div class="chips" id="prChips"></div>
+      <div class="slider-row"><label>Fat reduction <b id="prAmtL">75%</b></label><input type="range" id="prAmt" min="10" max="100" value="75"></div>
+      <div class="btn-row"><button class="btn primary" id="prGo">Sculpt</button><button class="btn outline" id="prCmp">Compare</button></div>
+      <div class="lbl-sm">Recovery timeline</div>
+      <div class="timeline" id="prRecov">
+        <button data-v="0" class="on">Before</button><button data-v="1">Day 1</button><button data-v="2">Week 1</button><button data-v="3">Month 1</button><button data-v="4">Month 3</button><button data-v="5">Month 6</button>
+      </div>
+      <div class="recov-note" id="prNote">Choose areas, then tap Sculpt to see the result.</div>
+      <div class="btn-row"><button class="btn ghost" id="prSave">&#9734; Save to plan</button><button class="btn outline" id="prQuote">Get my quote &#8594;</button></div>
+    </div>
+  </div>
+
+  <div class="pane hidden-pane" id="b3d">
+    <div class="stage tall">
+      <div id="lipoHost" class="gl-host"></div>
+      <div class="hud tl">
+        <div class="stat"><small>BMI</small><b id="bmiVal">--</b></div>
+        <div class="stat"><small>Waist</small><b id="waistVal">--</b></div>
+        <div class="stat"><small>Fat removed</small><b id="fatVal">0.0 L</b></div>
+        <div class="stat" id="sizeStat"><small>Dress size</small><b id="sizeVal">--</b></div>
+      </div>
+      <div class="hud tr">
+        <div class="seg sm" id="sexSeg"><button data-v="0" class="on">Woman</button><button data-v="1">Man</button></div>
+        <div class="vbtns" id="viewBtns"><button data-v="front">Front</button><button data-v="side">Side</button><button data-v="back">Back</button></div>
+      </div>
+      <div class="phase" id="phaseLabel">BEFORE</div>
+      <div id="scanTxt" class="scan-txt">BODY SCAN</div>
+      <div class="ba-bar" id="baBar"><span>Before</span><div class="ba-track"><i id="baFill"></i><b id="baKnob"></b></div><span>After</span></div>
+    </div>
+    <div class="panel">
+      <div class="hint-line"><span class="dot-live"></span>Tap the glowing points or the body to choose areas</div>
+      <div class="chips" id="zoneChips"></div>
+      <div class="two-sl">
+        <div class="slider-row"><label>Weight <b id="wLbl">92 kg</b></label><input type="range" id="wSl" min="45" max="150" value="92"></div>
+        <div class="slider-row"><label>Height <b id="hLbl">165 cm</b></label><input type="range" id="hSl" min="145" max="200" value="165"></div>
+      </div>
+      <button class="btn primary full" id="lipoGo">Simulate liposuction</button>
+      <div class="lbl-sm">Recovery timeline</div>
+      <div class="timeline" id="recov">
+        <button data-v="0" class="on">Before</button><button data-v="1">Day 1</button><button data-v="2">Week 1</button><button data-v="3">Month 1</button><button data-v="4">Month 3</button><button data-v="5">Month 6</button>
+      </div>
+      <div class="recov-note" id="recovNote">Your current shape. Choose areas, then tap Simulate.</div>
+      <div class="insight" id="lipoInsight"></div>
+      <div class="btn-row"><button class="btn ghost" id="lipoSave">&#9734; Save to plan</button><button class="btn outline" id="lipoQuote">Get my quote &#8594;</button></div>
+    </div>
+  </div>
+
+  <div class="pane" id="bPhoto">
+    <div class="pick" id="bpEmpty">
+      <div class="pick-art"><svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="38" rx="6"/><circle cx="32" cy="33" r="10"/><path d="M22 14l4-6h12l4 6"/></svg></div>
+      <h3>Preview lipo on your own body</h3>
+      <p>Stand straight, face the camera, arms slightly away from your body, in fitted clothing or underwear with good light. Your photo stays on this phone.</p>
+      <div class="btn-row"><button class="btn primary" data-pick="body" data-src="camera">Take photo</button><button class="btn outline" data-pick="body" data-src="gallery">From gallery</button></div>
+      <button class="btn ghost small" id="bpDemo">Use a demo photo</button>
+      <input type="file" id="bpFile" accept="image/*" hidden>
+    </div>
+    <div class="work hidden" id="bpWork">
+      <div class="pstage" id="bpStage"><canvas id="bpCanvas"></canvas><div class="pmarks" id="bpMarks"></div><div class="split" id="bpSplit"><i>&#8596;</i></div><span class="badge" id="bpBadge">On-device preview</span><div class="busy hidden" id="bpBusy"><span></span>Finding your body landmarks…</div></div>
+      <div class="panel">
+        <div class="hint-line" id="bpHint"><span class="dot-live"></span>Tap the points on your photo to choose areas</div>
+        <div class="chips" id="bpChips"></div>
+        <div class="slider-row"><label>Fat reduction <b id="bpAmtL">45%</b></label><input type="range" id="bpAmt" min="0" max="100" value="45"></div>
+        <div class="btn-row"><button class="btn ghost small" id="bpSplitBtn">Compare</button><button class="btn ghost small" id="bpAdjust">Adjust markers</button><button class="btn ghost small" id="bpNew">New photo</button></div>
+        <button class="btn primary full" id="bpAI">AI Enhance (photo-realistic)</button>
+        <div class="muted small" id="bpAIStatus"></div>
+        <div class="btn-row"><button class="btn outline small" id="bpSave">Save</button><button class="btn outline small" id="bpShare">Share</button><button class="btn outline small" id="bpPlan">&#9734; Plan</button><button class="btn outline small" id="bpQuote">Quote</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" id="bHow">
+    <div class="stage">
+      <div id="lipoHowHost" class="gl-host"></div>
+      <div class="hud tl wide"><div class="step-t" id="lhStep">Drag across the fat layer to sculpt</div></div>
+      <div class="hud tr"><div class="stat"><small>Removed</small><b id="lhMl">0 ml</b></div></div>
+      <div class="hud bl"><div class="seg sm" id="lhMode"><button data-v="sculpt" class="on">Sculpt</button><button data-v="orbit">Rotate</button></div></div>
+      <div class="hud br"><button class="pill" id="lhReset">Reset</button></div>
+    </div>
+    <div class="panel">
+      <div class="btn-row"><button class="btn outline" id="lhTumescent">1 · Tumescent fluid</button><button class="btn primary" id="lhPower">2 · Suction ON</button></div>
+      <div class="steps">
+        <div><b>01</b><span><strong>Tumescent fluid.</strong> The area is numbed and the fat cells swell, which reduces bleeding and bruising.</span></div>
+        <div><b>02</b><span><strong>Cannula.</strong> A thin tube through a 3–4 mm incision loosens and removes fat cells.</span></div>
+        <div><b>03</b><span><strong>Contour.</strong> Removed fat cells are gone for good, and the skin settles over the slimmer shape.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pane" id="bReal">
+    <div class="seg center" id="realSeg"><button data-v="body_f" class="on">Woman · 95 kg</button><button data-v="body_m">Man · 105 kg</button></div>
+    <div class="compare" id="lipoCompare"><img class="cmp-a" alt=""><div class="cmp-b-wrap"><img class="cmp-b" alt=""></div><div class="cmp-handle"><i>&#8596;</i></div><span class="cmp-l">BEFORE</span><span class="cmp-r">3 MONTHS</span><span class="badge">AI illustration · not a real patient</span></div>
+    <div class="panel"><p class="muted">Drag the handle to compare. This shows a typical result about 3 months after liposuction of the abdomen, flanks, arms and thighs.</p></div>
+  </div>
+</section>
+
+<!-- ============ FACE / BOTOX ============ -->
+<section id="face" class="screen">
+  <div class="tabs" data-group="face">
+    <button class="tab active" data-tab="fSim">Face Studio</button>
+    <button class="tab" data-tab="fHow">Inside the muscle</button>
+  </div>
+  <div class="pane active" id="fSim">
+    <div class="seg center" id="faceSrc"><button data-v="face_f" class="on">Demo · Woman</button><button data-v="face_m">Demo · Man</button><button data-v="mine">My photo</button></div>
+    <div class="pstage face" id="fStage">
+      <canvas id="fCanvas"></canvas>
+      <div class="pmarks" id="fMarks"></div>
+      <div class="split" id="fSplit"><i>&#8596;</i></div>
+      <span class="badge" id="fBadge">Simulation · illustrative</span>
+      <button class="hold" id="fHold">Hold for before</button>
+      <div class="busy hidden" id="fBusy"><span></span>Mapping your face…</div>
+      <div class="pick inset hidden" id="fPick">
+        <h3>Use your own face</h3>
+        <p>Look straight at the camera with a neutral face, hair off your forehead and even light.</p>
+        <div class="btn-row"><button class="btn primary" data-pick="face" data-src="camera">Take selfie</button><button class="btn outline" data-pick="face" data-src="gallery">From gallery</button></div>
+        <input type="file" id="fFile" accept="image/*" hidden>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="area-scroll" id="areaChips"></div>
+      <div class="area-card" id="areaCard"></div>
+      <div class="slider-row"><label>Timeline <b id="tlLbl">Day 14 · peak result</b></label><input type="range" id="tlSl" min="0" max="180" value="14"></div>
+      <div class="totals"><div><small>Total units</small><b id="uTot">0</b></div><div><small>Estimate</small><b id="uCost">KES 0</b></div><div class="tot-btns"><button class="btn ghost small" id="fSplitBtn">Compare</button><button class="btn ghost small" id="fClear">Clear</button></div></div>
+      <div class="lbl-sm">Dr Mukami Gathariki's popular plans</div>
+      <div class="presets" id="presets"></div>
+      <div class="btn-row"><button class="btn ghost" id="fSave">&#9734; Save to plan</button><button class="btn outline" id="fQuote">Get my quote &#8594;</button></div>
+      <div class="btn-row hidden" id="fMineRow"><button class="btn ghost small" id="fAI">AI Enhance</button><button class="btn ghost small" id="fAdjust">Adjust face markers</button><button class="btn ghost small" id="fNew">New photo</button><button class="btn ghost small" id="fShare">Share</button></div>
+      <div class="muted small" id="fAIStatus"></div>
+    </div>
+  </div>
+  <div class="pane" id="fHow">
+    <div class="stage">
+      <div id="botoxHowHost" class="gl-host"></div>
+      <div class="hud tl wide"><div class="step-t" id="bhStep">Hold "Frown" to see the muscle fold the skin</div></div>
+      <div class="hud tr"><div class="stat"><small>Muscle activity</small><b id="bhAct">100%</b></div></div>
+    </div>
+    <div class="panel">
+      <div class="slider-row"><label>Dose in this area <b id="bhULbl">20 units</b></label><input type="range" id="bhU" min="0" max="30" value="20"></div>
+      <div class="btn-row"><button class="btn outline" id="bhFrown">Hold to frown</button><button class="btn primary" id="bhInject">Inject Botox</button></div>
+      <div class="btn-row"><button class="btn ghost small" id="bhReset">Reset</button></div>
+      <div class="steps">
+        <div><b>01</b><span>Nerves tell the muscle to contract, which folds the skin into lines.</span></div>
+        <div><b>02</b><span>Botox blocks the signal where the nerve meets the muscle.</span></div>
+        <div><b>03</b><span>The muscle relaxes and lines soften within 3–14 days. Results last about 3–4 months.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLAN / QUOTE ============ -->
+<section id="plan" class="screen">
+  <div class="tabs" data-group="plan">
+    <button class="tab active" data-tab="pSaved">My plan</button>
+    <button class="tab" data-tab="pQuote">Quote</button>
+    <button class="tab" data-tab="pBudget">Budget</button>
+  </div>
+  <div class="pane active" id="pSaved">
+    <div class="send-file" id="sendFile"><div><b>Your consultation file</b><small id="sfSum">Quote, self-check and questions in one message</small></div><button class="btn primary small" id="sfGo">Send to Dr Mukami Gathariki</button></div>
+    <div class="saved" id="savedList"></div>
+    <div class="empty hidden" id="savedEmpty"><img src="brand/lotus.png" alt=""><h3>No saved previews yet</h3><p>Use <b>Save to plan</b> in the Body or Face studio to keep simulations here and share them with Dr Mukami Gathariki at your consultation.</p><div class="btn-row"><button class="btn outline" data-go="body">Body studio</button><button class="btn outline" data-go="face">Face studio</button></div></div>
+  </div>
+  <div class="pane" id="pQuote">
+    <div class="panel form" id="quoteForm">
+      <h2>Your instant quote</h2>
+      <label>Full name<input id="qName" placeholder="e.g. Wanjiru Kamau" autocomplete="name"></label>
+      <label>Phone (optional)<input id="qPhone" placeholder="07xx xxx xxx" inputmode="tel"></label>
+      <label>Procedure<select id="qProc"><option value="lipo">Liposuction</option><option value="botox">Botox</option></select></label>
+      <div id="qLipo">
+        <div class="lbl-sm">Areas</div>
+        <div class="chips" id="qZones"></div>
+        <div class="two"><label>Weight (kg)<input id="qW" type="number" value="92"></label><label>Height (cm)<input id="qH" type="number" value="165"></label></div>
+      </div>
+      <div id="qBotox" class="hidden">
+        <label>Total units<input id="qUnits" type="number" value="60"></label>
+        <div class="muted small" id="qBotoxAreas">Dr Mukami Gathariki's typical full-face treatment is 50–80 units.</div>
+      </div>
+      <button class="btn primary full" id="qGo">Calculate my quote</button>
+    </div>
+    <div class="quote-card hidden" id="quoteCard">
+      <div class="qc-head"><img src="brand/wordmark.png" alt="Dr Mukami Gathariki Plastic Surgeon"></div>
+      <div class="qc-meta"><span id="qcNo"></span><span id="qcDate"></span></div>
+      <h3 id="patientGreeting">Dear,</h3>
+      <div class="qc-proc" id="procedureName"></div>
+      <div class="qc-lines" id="qcLines"></div>
+      <div class="qc-range"><div><small>Estimated range</small><b id="qcRange"></b></div><div><small>Your expected cost</small><b class="big" id="qcFinal"></b></div></div>
+      <p id="quoteSummary"></p>
+      <p class="muted small">Indicative estimate based on Dr Mukami Gathariki's published price list (Botox KES 1,000 per unit; 360 Liposuction KES 625,000 including surgeon, anaesthesiologist and standard hospital stay; excludes discharge medication and incidentals). The final fee is confirmed at consultation (KES 5,000). Nairobi Sculpt Aesthetic Centre, 4th Ngong Avenue Towers, 13th Floor, Upperhill.</p>
+      <div class="btn-row noprint"><button class="btn primary" id="printButton1">Save / Print PDF</button><button class="btn outline" id="qWa">WhatsApp clinic</button></div>
+      <div class="btn-row noprint"><button class="btn outline" id="qBook">Book consultation</button><button class="btn outline" id="qCall">Call clinic</button></div>
+      <div class="btn-row noprint"><button class="btn ghost small" id="qEdit">Edit quote</button><button class="btn ghost small" id="qBudget">Plan my budget &#8594;</button></div>
+    </div>
+  </div>
+  <div class="pane" id="pBudget">
+    <div class="panel form">
+      <h2>Budget planner</h2>
+      <p class="muted small">See what your treatment costs per month if you save towards it.</p>
+      <label>Treatment cost (KES)<input id="bgCost" type="number" value="625000"></label>
+      <div class="slider-row"><label>Deposit already saved <b id="bgDepL">KES 0</b></label><input type="range" id="bgDep" min="0" max="100" value="0"></div>
+      <div class="slider-row"><label>Months to save <b id="bgMoL">6 months</b></label><input type="range" id="bgMo" min="1" max="24" value="6"></div>
+      <div class="big-figure"><small>Save each month</small><b id="bgMonthly">KES 0</b><span id="bgDate"></span></div>
+      <p class="muted small">Ask the clinic about payment options at your consultation. Botox tip: results last 3–4 months, so plan 3–4 sessions a year.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOCTOR ============ -->
+<section id="doctor" class="screen">
+  <div class="panel">
+    <div class="section-t">Book &amp; contact</div>
+    <div class="btn-row"><button class="btn primary" id="dBook">Book consultation</button><button class="btn outline" id="dWa">WhatsApp</button></div>
+    <div class="btn-row"><button class="btn ghost small" id="dCall">Call</button><button class="btn ghost small" id="dWeb">Website</button><button class="btn ghost small" id="dMap">Directions</button></div>
+    <div class="section-t">Questions &amp; aftercare</div>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
+<!-- ============ CARE ============ -->
+<section id="care" class="screen">
+  <div class="tabs" data-group="care">
+    <button class="tab active" data-tab="cCheck">Candidate check</button>
+    <button class="tab" data-tab="cRecov">Recovery</button>
+    <button class="tab" data-tab="cQs">My questions</button>
+  </div>
+  <div class="pane active" id="cCheck">
+    <div class="panel quiz" id="quiz">
+      <div class="qz-top"><span class="kicker" id="qzStep">Question 1</span><div class="qz-bar"><i id="qzBar"></i></div></div>
+      <div id="qzBody"></div>
+      <div class="btn-row"><button class="btn ghost" id="qzBack">Back</button></div>
+    </div>
+    <div class="panel hidden" id="qzRes"></div>
+  </div>
+  <div class="pane" id="cRecov">
+    <div class="panel form">
+      <h2>Your recovery guide</h2>
+      <p class="muted small">Enter your treatment date to get a day-by-day plan with reminders you can add to your calendar.</p>
+      <div class="seg center" id="rcProc"><button data-v="lipo" class="on">Liposuction</button><button data-v="botox">Botox</button></div>
+      <label>Treatment date<input type="date" id="rcDate"></label>
+      <div class="rc-now" id="rcNow"></div>
+    </div>
+    <div class="rc-list" id="rcList"></div>
+    <p class="fine">General guidance only. Always follow the instructions Dr Mukami Gathariki and the clinic team give you. If you have severe pain, fever, shortness of breath or calf pain, call the clinic straight away: <b>+254 759 067 388</b>.</p>
+  </div>
+  <div class="pane" id="cQs">
+    <div class="panel">
+      <h2>Questions for Dr Mukami Gathariki</h2>
+      <p class="muted small">Tap to add questions to your checklist. Bring it to your consultation or send it ahead so the team can prepare.</p>
+      <div class="lbl-sm">Suggested</div>
+      <div class="qs-sug" id="qsSug"></div>
+      <div class="lbl-sm">My checklist <span id="qsCount"></span></div>
+      <div class="qs-list" id="qsList"></div>
+      <div class="qs-add form"><input id="qsIn" placeholder="Type your own question…"><button class="btn primary small" id="qsAdd">Add</button></div>
+      <div class="btn-row"><button class="btn primary" id="qsSend">Send to clinic</button><button class="btn outline" id="qsShare">Share</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section id="settings" class="screen">
+  <div class="panel">
+    <h2>Settings</h2>
+    <div class="set-row"><div><b>Replay the intro</b><small>See the welcome tour again</small></div><button class="btn ghost small" id="sTour">Replay</button></div>
+    <div class="set-row"><div><b>Privacy</b><small>Photos and plans are stored only on this phone</small></div><button class="btn ghost small" id="sPriv">Read</button></div>
+    <div class="set-row"><div><b>Delete my data</b><small>Removes saved previews, quotes, answers and questions</small></div><button class="btn ghost small danger" id="sWipe">Delete</button></div>
+  </div>
+  <div class="panel">
+    <div class="set-row"><div><b>Clinic tools</b><small>For Dr Mukami Gathariki's team: prices, leads and consultation mode</small></div><button class="btn outline small" id="sClinic">Unlock</button></div>
+    <div class="form hidden" id="clinicBox">
+      <div class="set-row"><div><b>Consultation mode</b><small>For the clinic tablet. Adds a New patient button that saves the lead and clears the app for the next person.</small></div><label class="sw"><input type="checkbox" id="sKiosk"><i></i></label></div>
+      <div class="lbl-sm">Leads on this device <span id="leadCount"></span></div>
+      <div class="leads" id="leadList"></div>
+      <div class="btn-row"><button class="btn outline small" id="leadCsv">Export CSV</button><button class="btn ghost small" id="leadClear">Clear leads</button></div>
+      <div class="lbl-sm">Clinic prices (KES)</div>
+      <div class="two"><label>Botox per unit<input id="pUnit" type="number"></label><label>360 Lipo package<input id="p360" type="number"></label></div>
+      <div class="two"><label>Lipo first area<input id="pArea1" type="number"></label><label>Each extra trunk area<input id="pAreaX" type="number"></label></div>
+      <div class="two"><label>Thighs add-on<input id="pThigh" type="number"></label><label>Arms add-on<input id="pArm" type="number"></label></div>
+      <div class="two"><label>Chin add-on<input id="pChin" type="number"></label><label>Range spread %<input id="pSpread" type="number"></label></div>
+      <div class="lbl-sm">AI photo enhance (optional)</div>
+      <label>Gemini API key<input id="sKey" placeholder="AIza..." autocomplete="off"></label>
+      <label>Image model<input id="sModel" value="gemini-2.5-flash-image"></label>
+      <label>Change clinic PIN<input id="sPin" type="password" inputmode="numeric" maxlength="8" placeholder="New 4–8 digit PIN"></label>
+      <button class="btn primary full" id="sSave">Save clinic settings</button>
+    </div>
+  </div>
+  <p class="fine center" id="verLbl">Sculpt Studio</p>
+</section>
+
+</main>
+
+<nav id="bottomnav">
+  <button data-go="home" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
+  <button data-go="body"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.2"/><path d="M8 22l1-8-3-5.5h12L15 14l1 8"/></svg>Body</button>
+  <button data-go="face"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="11" rx="6.5" ry="8.5"/><path d="M9 9.5h.01M15 9.5h.01M9.5 14.5c1.5 1.2 3.5 1.2 5 0"/></svg>Face</button>
+  <button data-go="plan"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Plan</button>
+  <button data-go="doctor"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8M12 17h.01"/></svg>Help</button>
+</nav>
+
+<div id="sheet" class="sheet hidden"><div class="sheet-in"><div class="grab"></div><h3 id="sheetT"></h3><div id="sheetB"></div><button class="btn primary full" id="sheetOk">Done</button></div></div>
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
